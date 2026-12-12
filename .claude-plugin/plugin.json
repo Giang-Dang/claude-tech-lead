@@ -1,0 +1,38 @@
+{
+  "name": "tech-lead",
+  "version": "0.2.7",
+  "description": "Turns the main session into a Tech Lead who evaluates with role subagents, gates on the user and delegates delivery",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "triggerPhrases": {
+      "type": "string",
+      "title": "Trigger phrases",
+      "description": "Comma-separated phrases that turn team mode on when a typed prompt starts with one. Case, Vietnamese diacritics and leading whitespace are ignored.",
+      "default": "ban la tech lead, ban la pm, ban la project manager, you are the tech lead, you are tech lead, you are the pm, act as tech lead, act as the tech lead, act as pm, act as the pm"
+    },
+    "sensitivePathWords": {
+      "type": "string",
+      "title": "Security-sensitive path words",
+      "description": "Comma-separated words; a changed file whose path contains one of them as a whole word (path segments, camelCase parts) makes the phase tool remind the lead to run the red team at verify for sizes M and L. Case is ignored.",
+      "default": "auth, oauth, login, session, cookie, token, secret, security, permission, permissions, role, policy, policies, rls, admin, guard, middleware, proxy, actions, api, route, data, supabase, migrations, sql"
+    },
+    "ignoredPathWords": {
+      "type": "string",
+      "title": "Ignored path words",
+      "description": "Comma-separated words; a changed file whose path contains one of them as a whole word is left out of the red team reminder even when it also has a security-sensitive word. Meant for tests and docs. Case is ignored; empty means the default.",
+      "default": "test, tests, e2e, spec, specs, docs, md, mdx"
+    },
+    "uiFileExtensions": {
+      "type": "string",
+      "title": "UI file extensions",
+      "description": "Comma-separated file extensions; a changed file with one of them (and no ignored path word) makes the phase tool ask for a designer review of the built UI at verify, and for the UI states line at report, for sizes M and L.",
+      "default": "tsx, jsx, vue, svelte, astro, css, scss, html"
+    },
+    "worktreeRoot": {
+      "type": "string",
+      "title": "Worktree root",
+      "description": "Absolute folder for the worktrees of parallel streams, such as F:/repo/wt. When set, team mode tells the lead to make each stream's worktree at <root>/<repo>/<stream> and refuses a git worktree add outside it. Use an absolute path: a Windows drive path or a POSIX path, not ~. Empty leaves the location to the playbook's default.",
+      "default": ""
+    }
+  }
+}
