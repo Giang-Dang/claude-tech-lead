@@ -261,6 +261,18 @@ sessions bumps the patch version in `plugin.json`, then:
 then restart. While iterating, run a session with `claude --plugin-dir ~/.claude/mods/tech-lead`
 instead, which hot-reloads the source.
 
+### Publishing to other machines
+
+This repository is the source. Other machines install from the private GitHub repository
+`Giang-Dang/claude-tech-lead` (marketplace name `claude-tech-lead`), a mirror with its own
+history, checked out at `F:/repo/claude-tech-lead`: the source's history holds older spec text
+with machine paths, so it is never pushed. To publish a released version: commit here, run
+`scripts/sync-mirror.sh F:/repo/claude-tech-lead` (copies every tracked file except the mirror's
+own `marketplace.json`, removes files the source no longer tracks, stages the result), scan the
+mirror for keys and read the staged diff for personal or project details, then commit and push
+the mirror. Never force-push it. Other machines then run
+`claude plugin marketplace update claude-tech-lead && claude plugin update tech-lead@claude-tech-lead`.
+
 ## Evals
 
 `evals/` holds `claude plugin eval` cases for the playbook's judgement (sizing, team and red team
